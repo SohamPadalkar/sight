@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Sight – Fully Customizable & Upgradable Mobile Phone</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #050816;
+            color: #f5f5f5;
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Layout helpers */
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Navbar */
+        header {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(12px);
+            background: rgba(5, 8, 22, 0.95);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.9rem 0;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.3rem;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: #4ade80;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a {
+            opacity: 0.8;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+        }
+
+        /* Hero section */
+        .hero {
+            padding: 3.5rem 0 3rem;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.5);
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 0.9rem;
+            color: #e5e7eb;
+        }
+
+        .hero-title {
+            font-size: clamp(2.2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 0.7rem;
+        }
+
+        .hero-title span {
+            color: #4ade80;
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+            color: #cbd5f5;
+            max-width: 32rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn {
+            border-radius: 999px;
+            padding: 0.7rem 1.4rem;
+            font-size: 0.95rem;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4ade80, #22c55e);
+            color: #020617;
+            box-shadow: 0 14px 30px rgba(34, 197, 94, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 18px 35px rgba(34, 197, 94, 0.35);
+        }
+
+        .btn-ghost {
+            border-color: rgba(148, 163, 184, 0.9);
+            color: #e5e7eb;
+            background: transparent;
+        }
+
+        .btn-ghost:hover {
+            background: rgba(15, 23, 42, 0.8);
+            transform: translateY(-1px);
+        }
+
+        .hero-note {
+            font-size: 0.85rem;
+            color: #9ca3af;
+        }
+
+        /* Phone illustration */
+        .phone-card {
+            border-radius: 1.5rem;
+            padding: 1.3rem;
+            background: radial-gradient(circle at top, #1d283a, #020617);
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.7);
+        }
+
+        .phone-body {
+            border-radius: 1.7rem;
+            border: 1px solid rgba(148, 163, 184, 0.7);
+            height: 320px;
+            padding: 0.7rem;
+            display: grid;
+            grid-template-rows: auto 1fr;
+            gap: 0.7rem;
+            background: linear-gradient(145deg, #020617, #020617, #0b1120);
+        }
+
+        .camera-strip {
+            display: flex;
+            gap: 0.45rem;
+        }
+
+        .camera {
+            width: 26px;
+            height: 26px;
+            border-radius: 999px;
+            border: 2px solid rgba(15, 23, 42, 0.8);
+            background: radial-gradient(circle at 30% 30%, #f5f5f5, #9ca3af, #020617);
+        }
+
+        .screen {
+            border-radius: 1.2rem;
+            border: 1px solid rgba(148, 163, 184, 0.4);
+            padding: 0.8rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: radial-gradient(circle at 20% 0%, #1e293b, #020617);
+        }
+
+        .screen-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.15rem;
+        }
+
+        .screen-subtitle {
+            font-size: 0.75rem;
+            color: #9ca3af;
+            margin-bottom: 0.6rem;
+        }
+
+        .chip-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.35rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .chip {
+            border-radius: 0.55rem;
+            border: 1px solid rgba(148, 163, 184, 0.5);
+            padding: 0.4rem 0.5rem;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(15, 23, 42, 0.8);
+        }
+
+        .chip span {
+            font-size: 0.65rem;
+            color: #9ca3af;
+        }
+
+        .tray-label {
+            font-size: 0.75rem;
+            color: #a5b4fc;
+        }
+
+        .tray-bar {
+            height: 8px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #4ade80, #22c55e, #a3e635);
+        }
+
+        /* Sections */
+        section {
+            padding: 2.5rem 0;
+        }
+
+        section h2 {
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+        }
+
+        section p.section-intro {
+            color: #cbd5f5;
+            max-width: 40rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Problem/Solution */
+        .problem-solution {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.8rem;
+        }
+
+        .card {
+            border-radius: 1rem;
+            border: 1px solid rgba(148, 163, 184, 0.4);
+            padding: 1.2rem 1.3rem;
+            background: rgba(15, 23, 42, 0.75);
+        }
+
+        .card h3 {
+            font-size: 1.05rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: #e5e7eb;
+        }
+
+        /* Features */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.3rem;
+        }
+
+        .feature-card {
+            border-radius: 1rem;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            padding: 1rem 1rem 1.1rem;
+            background: rgba(15, 23, 42, 0.85);
+            font-size: 0.9rem;
+        }
+
+        .feature-tag {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: #a5b4fc;
+            margin-bottom: 0.3rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .feature-card p {
+            color: #d1d5db;
+        }
+
+        /* How it works */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.2rem;
+            counter-reset: steps;
+        }
+
+        .step {
+            border-radius: 1rem;
+            border: 1px dashed rgba(148, 163, 184, 0.6);
+            padding: 1rem 1.1rem;
+            background: rgba(15, 23, 42, 0.7);
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .step::before {
+            counter-increment: steps;
+            content: counter(steps);
+            position: absolute;
+            top: 0.7rem;
+            right: 0.9rem;
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: rgba(148, 163, 184, 0.16);
+        }
+
+        .step h3 {
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .step p {
+            color: #e5e7eb;
+        }
+
+        /* CTA */
+        .cta {
+            border-radius: 1.2rem;
+            border: 1px solid rgba(148, 163, 184, 0.5);
+            padding: 1.8rem 1.4rem;
+            background: radial-gradient(circle at top left, #1d283a, #020617);
+            text-align: center;
+        }
+
+        .cta h2 {
+            margin-bottom: 0.5rem;
+        }
+
+        .cta p {
+            color: #cbd5f5;
+            max-width: 34rem;
+            margin: 0 auto 1.2rem;
+        }
+
+        footer {
+            border-top: 1px solid rgba(148, 163, 184, 0.3);
+            padding: 1.2rem 0 1.6rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #9ca3af;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .hero {
+                padding-top: 2.5rem;
+            }
+
+            .phone-card {
+                max-width: 340px;
+                margin: 0 auto;
+            }
+
+            .problem-solution {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .feature-grid,
+            .steps {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 650px) {
+            .nav-links {
+                display: none;
+            }
+
+            .feature-grid,
+            .steps {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container nav">
+            <div class="logo">Sight<span>Phone</span></div>
+            <nav class="nav-links">
+                <a href="#problem">Problem</a>
+                <a href="#solution">Solution</a>
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How it works</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <div class="hero-tag">Modular · Upgradable · Yours</div>
+                    <h1 class="hero-title">
+                        The first phone that <span>grows with you</span>.
+                    </h1>
+                    <p class="hero-subtitle">
+                        Current mobile phones offer only software customization.
+                        When hardware gets outdated, the whole device must be replaced.
+                        Sight Phone changes that with fully customizable and upgradable hardware.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#solution" class="btn btn-primary">
+                            Learn how it works →
+                        </a>
+                        <a href="#features" class="btn btn-ghost">
+                            Explore modules
+                        </a>
+                    </div>
+                    <p class="hero-note">
+                        Swap your processor, camera, battery, RAM, ROM and more without buying a new phone.
+                    </p>
+                </div>
+
+                <!-- Simple visual mockup -->
+                <div class="phone-card">
+                    <div class="phone-body">
+                        <div class="camera-strip">
+                            <div class="camera"></div>
+                            <div class="camera"></div>
+                            <div class="camera"></div>
+                        </div>
+                        <div class="screen">
+                            <div>
+                                <div class="screen-title">Sight Phone</div>
+                                <div class="screen-subtitle">Select a tray to upgrade instantly</div>
+                                <div class="chip-grid">
+                                    <div class="chip">
+                                        CPU
+                                        <span>Snapdragon X • Swap</span>
+                                    </div>
+                                    <div class="chip">
+                                        RAM
+                                        <span>8 GB • Upgrade</span>
+                                    </div>
+                                    <div class="chip">
+                                        Camera
+                                        <span>64 MP • Replace</span>
+                                    </div>
+                                    <div class="chip">
+                                        Battery
+                                        <span>5000 mAh • Boost</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="tray-label">Modular tray system</div>
+                                <div class="tray-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Problem & Solution -->
+        <section id="problem">
+            <div class="container">
+                <h2>What's the problem?</h2>
+                <p class="section-intro">
+                    Today’s smartphones are essentially fixed-box devices. Once any hardware part is outdated
+                    or fails, users are forced to replace the entire phone – even if most components still work.
+                </p>
+
+                <div class="problem-solution">
+                    <div class="card">
+                        <h3>Current phones only let you change software</h3>
+                        <p>
+                            The mobile phones available at present only support software customization.
+                            There is no option for hardware customization or upgradation. If the processor,
+                            camera, battery, RAM or storage no longer meets your needs, you cannot simply
+                            change that part.
+                        </p>
+                    </div>
+                    <div class="card" id="solution">
+                        <h3>Our vision at Sight</h3>
+                        <p>
+                            We propose a fully customizable and upgradable mobile phone. Now you can switch your
+                            processor, camera, battery to the latest version, or change your RAM and ROM as per
+                            your need. Several other components of the mobile phone are also designed to be easily
+                            swappable.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section id="features">
+            <div class="container">
+                <h2>Key Features</h2>
+                <p class="section-intro">
+                    Sight Phone is built around modular hardware trays and swappable components
+                    so you can keep your device updated instead of replacing it.
+                </p>
+
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-tag">Sockets</div>
+                        <h3>Tray-based components</h3>
+                        <p>
+                            Multiple sockets inside the phone act like SIM trays. Each tray holds a component
+                            such as the processor, RAM or ROM. To upgrade, simply eject the tray and insert a
+                            new one with your desired module.
+                        </p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-tag">Processor & Memory</div>
+                        <h3>Upgrade CPU, RAM & ROM</h3>
+                        <p>
+                            Need more speed or storage? Swap to a newer processor module or upgrade from
+                            basic to high-performance RAM and larger ROM without changing the entire phone.
+                        </p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-tag">Camera</div>
+                        <h3>Interchangeable cameras</h3>
+                        <p>
+                            Cameras can be easily removed and replaced. Choose between high-resolution sensors,
+                            low-light specialists, or ultra-wide lenses depending on your usage.
+                        </p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-tag">Battery</div>
+                        <h3>Replaceable power module</h3>
+                        <p>
+                            When battery health drops or your usage increases, just switch to a fresh or
+                            higher-capacity battery module instead of buying a whole new device.
+                        </p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-tag">Sustainability</div>
+                        <h3>Less electronic waste</h3>
+                        <p>
+                            By upgrading only the parts you need, the lifespan of your phone increases,
+                            helping reduce e-waste and the environmental impact of frequent device upgrades.
+                        </p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-tag">User freedom</div>
+                        <h3>Built for personalization</h3>
+                        <p>
+                            Our goal is to make as many parts of the mobile phone customizable as possible,
+                            so each user can build a device that matches their work, gaming or photography needs.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How it works -->
+        <section id="how-it-works">
+            <div class="container">
+                <h2>How it works</h2>
+                <p class="section-intro">
+                    Upgrading your Sight Phone is designed to be as simple as changing a SIM card.
+                </p>
+
+                <div class="steps">
+                    <div class="step">
+                        <h3>1. Choose the part</h3>
+                        <p>
+                            Decide which component you want to change – processor, RAM, ROM, camera,
+                            battery, or any other supported module.
+                        </p>
+                    </div>
+                    <div class="step">
+                        <h3>2. Swap the tray</h3>
+                        <p>
+                            Eject the corresponding socket tray, similar to how you remove a SIM tray.
+                            Insert the new tray that contains your selected upgraded component.
+                        </p>
+                    </div>
+                    <div class="step">
+                        <h3>3. Enjoy your upgraded phone</h3>
+                        <p>
+                            Power on your device and instantly experience better performance, improved
+                            camera quality, or longer battery life — without changing your entire phone.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Simple CTA -->
+        <section>
+            <div class="container">
+                <div class="cta">
+                    <h2>No more changing the whole device.</h2>
+                    <p>
+                        With Sight Phone, you upgrade only what you need — when you need it.
+                        A truly customizable, future-ready mobile experience.
+                    </p>
+                    <a href="#solution" class="btn btn-primary">
+                        Start with the idea →
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            © 2025 Sight Phone · Concept: Fully customizable & upgradable mobile phone.
+        </div>
+    </footer>
+</body>
+
+</html>
